@@ -1,0 +1,28 @@
+{
+  "name": "كلمة ع الماشي",
+  "short_name": "كلمة ع الماشي",
+  "description": "تطبيق أسئلة المقابلات والحوارات — اختار سؤال عشوائي وابدأ محادثة ممتعة",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#C9A84C",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "social", "entertainment"],
+  "screenshots": []
+}

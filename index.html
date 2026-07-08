@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="كلمة ع الماشي — أسئلة مقابلات وحوارات عشوائية">
+  <meta name="theme-color" content="#C9A84C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="كلمة ع الماشي">
+  <title>كلمة ع الماشي</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash" class="splash">
+    <div class="splash-glow"></div>
+    <img src="assets/logo.png" alt="كلمة ع الماشي" class="splash-logo">
+    <h1 class="splash-title">كلمة ع الماشي</h1>
+    <p class="splash-subtitle">ابدأ محادثة ممتعة</p>
+    <div class="splash-loader"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" class="app hidden">
+    <!-- Header -->
+    <header class="header">
+      <button class="icon-btn" id="btnMenu" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+      <div class="header-brand">
+        <img src="assets/logo.png" alt="" class="header-logo">
+        <span>كلمة ع الماشي</span>
+      </div>
+      <button class="icon-btn" id="btnSettings" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </header>
+
+    <!-- Side Drawer -->
+    <nav id="drawer" class="drawer">
+      <div class="drawer-overlay" id="drawerOverlay"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <img src="assets/logo.png" alt="" class="drawer-logo">
+          <h2>كلمة ع الماشي</h2>
+        </div>
+        <ul class="drawer-nav">
+          <li><button data-view="home" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            الرئيسية
+          </button></li>
+          <li><button data-view="search" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            البحث
+          </button></li>
+          <li><button data-view="favorites" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            المفضلة
+          </button></li>
+          <li><button data-view="stats" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            الإحصائيات
+          </button></li>
+          <li><button data-view="categories" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            التصنيفات
+          </button></li>
+        </ul>
+        <div class="drawer-footer">
+          <button id="btnInstall" class="install-btn hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            تثبيت التطبيق
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Home View -->
+      <section id="viewHome" class="view active">
+        <div class="home-hero">
+          <p class="hero-tagline">لف العجلة واختر سؤالك</p>
+          <div class="remaining-badge" id="remainingBadge">60 سؤال متبقي</div>
+        </div>
+
+        <!-- Spinning Wheel -->
+        <div class="wheel-container">
+          <div class="wheel-pointer"></div>
+          <canvas id="wheelCanvas" class="wheel-canvas" width="320" height="320"></canvas>
+          <button id="btnSpin" class="spin-btn" aria-label="لف العجلة">
+            <span class="spin-btn-text">لف</span>
+          </button>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-chips" id="categoryChips"></div>
+
+        <!-- Question Card -->
+        <div id="questionCard" class="question-card hidden">
+          <div class="question-category" id="questionCategory"></div>
+          <p class="question-text" id="questionText"></p>
+          <div class="question-actions">
+            <button class="action-btn" id="btnFavorite" title="إضافة للمفضلة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <button class="action-btn" id="btnInterview" title="وضع المقابلة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </button>
+            <button class="action-btn" id="btnSaveImage" title="حفظ كصورة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </button>
+            <button class="action-btn" id="btnShare" title="مشاركة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search View -->
+      <section id="viewSearch" class="view">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="searchInput" placeholder="ابحث عن سؤال..." autocomplete="off">
+        </div>
+        <div id="searchResults" class="search-results"></div>
+      </section>
+
+      <!-- Favorites View -->
+      <section id="viewFavorites" class="view">
+        <h2 class="view-title">المفضلة</h2>
+        <div id="favoritesList" class="question-list"></div>
+        <p id="favoritesEmpty" class="empty-state hidden">لا توجد أسئلة مفضلة بعد</p>
+      </section>
+
+      <!-- Statistics View -->
+      <section id="viewStats" class="view">
+        <h2 class="view-title">الإحصائيات</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="statTotal">0</span>
+            <span class="stat-label">إجمالي الأسئلة</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statUsed">0</span>
+            <span class="stat-label">أسئلة مستخدمة</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statFavorites">0</span>
+            <span class="stat-label">المفضلة</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statSpins">0</span>
+            <span class="stat-label">مرات اللف</span>
+          </div>
+        </div>
+        <h3 class="stats-subtitle">حسب التصنيف</h3>
+        <div id="statsCategories" class="stats-categories"></div>
+        <button id="btnResetStats" class="secondary-btn">إعادة تعيين الإحصائيات</button>
+      </section>
+
+      <!-- Categories View -->
+      <section id="viewCategories" class="view">
+        <h2 class="view-title">التصنيفات</h2>
+        <div id="categoriesGrid" class="categories-grid"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Bar -->
+    <footer class="bottom-bar">
+      <button class="bottom-btn active" data-view="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="bottom-btn" data-view="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span>بحث</span>
+      </button>
+      <button class="bottom-btn spin-bottom" id="btnSpinBottom">
+        <div class="spin-bottom-inner">لف</div>
+      </button>
+      <button class="bottom-btn" data-view="favorites">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <span>مفضلة</span>
+      </button>
+      <button class="bottom-btn" data-view="stats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>إحصائيات</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Interview Mode Overlay -->
+  <div id="interviewMode" class="interview-overlay hidden">
+    <button class="interview-close" id="btnCloseInterview" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="interview-fullscreen" id="btnFullscreen" aria-label="ملء الشاشة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+    </button>
+    <div class="interview-category" id="interviewCategory"></div>
+    <p class="interview-text" id="interviewText"></p>
+    <div class="interview-nav">
+      <button id="btnPrevQuestion" class="interview-nav-btn">السابق</button>
+      <button id="btnNextQuestion" class="interview-nav-btn primary">التالي</button>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div id="settingsPanel" class="settings-panel hidden">
+    <div class="settings-overlay" id="settingsOverlay"></div>
+    <div class="settings-content">
+      <div class="settings-header">
+        <h3>الإعدادات</h3>
+        <button class="icon-btn" id="btnCloseSettings" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="settings-list">
+        <label class="setting-item">
+          <span>الوضع الداكن</span>
+          <input type="checkbox" id="toggleDarkMode" class="toggle">
+        </label>
+        <label class="setting-item">
+          <span>الصوت</span>
+          <input type="checkbox" id="toggleSound" class="toggle" checked>
+        </label>
+        <button class="setting-item action" id="btnResetQuestions">
+          <span>إعادة تعيين الأسئلة المستخدمة</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
